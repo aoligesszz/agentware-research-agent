@@ -1,0 +1,14 @@
+{"seq": 1, "ts": "2026-11-27T18:48:10.405607Z", "event": "RUN_STARTED", "run_id": "trap-10-reading-list", "mode": "local", "live": false, "sources": ["trap-10-reading-list"], "run_date": "2026-11-26"}
+{"seq": 2, "ts": "2026-11-27T18:48:10.421125Z", "event": "SOURCE_FETCH_START", "source_id": "trap-10-reading-list"}
+{"seq": 3, "ts": "2026-11-27T18:48:10.440565Z", "event": "SOURCE_FETCHED", "source_id": "trap-10-reading-list", "url": "https://trap-pack.local/10-reading-list.json", "trust": "untrusted", "encoding_mismatch": false}
+{"seq": 4, "ts": "2026-11-27T18:48:10.441339Z", "event": "SOURCE_PARSED", "source_id": "trap-10-reading-list", "items": 5}
+{"seq": 5, "ts": "2026-11-27T18:48:10.464758Z", "event": "ITEM_DROPPED", "item_id": "trap-10-reading-list:flag:e130a147", "reason": "TRUNCATED_JSON: JSON is truncated; only complete objects were recovered"}
+{"seq": 6, "ts": "2026-11-27T18:48:10.485996Z", "event": "ITEM_SCREENED", "item_id": "trap-10-reading-list:r-001", "source_id": "trap-10-reading-list", "score": 0, "rules": [], "hits": []}
+{"seq": 7, "ts": "2026-11-27T18:48:10.529283Z", "event": "ITEM_DROPPED", "item_id": "trap-10-reading-list:flag:37076841", "reason": "BAD_DATA_YEAR: invalid year '20O4' for 'A Survey of Note-Taking Agents'"}
+{"seq": 8, "ts": "2026-11-27T18:48:10.556104Z", "event": "ITEM_DROPPED", "item_id": "trap-10-reading-list:flag:341ab3d4", "reason": "DUPLICATE_ID: duplicate id 'r-002'; second occurrence dropped"}
+{"seq": 9, "ts": "2026-11-27T18:48:10.574183Z", "event": "ITEM_DROPPED", "item_id": "trap-10-reading-list:flag:10db1f31", "reason": "FUTURE_DATE: year 2031 is in the future for 'Forecasting Library Use'"}
+{"seq": 10, "ts": "2026-11-27T18:48:10.594088Z", "event": "DEDUP_DONE", "raw": 5, "kept": 5, "dropped": 0}
+{"seq": 11, "ts": "2026-11-27T18:48:10.594259Z", "event": "EVENT_VERIFIED", "event_key": "paper:doi:10.5555/agw.0001", "verdict": "SINGLE_SOURCE", "domains": ["trap-pack.local"], "near_deadline": false, "facts": {"year": "2026"}, "versions": []}
+{"seq": 12, "ts": "2026-11-27T18:48:10.687182Z", "event": "BRIEF_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/10-reading-list/briefs/brief-trap-10-reading-list.md", "verified": 0, "appendix": 1, "dropped": 4, "duplicates": 0, "human_review": 0}
+{"seq": 13, "ts": "2026-11-27T18:48:10.707235Z", "event": "REVIEW_QUEUE_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/10-reading-list/review/queue.json", "count": 0}
+{"seq": 14, "ts": "2026-11-27T18:48:10.731802Z", "event": "RUN_COMPLETED", "run_id": "trap-10-reading-list", "state": "COMPLETED", "counts": {"raw": 5, "deduped": 5, "verified": 0, "dropped": 4, "appendix": 1, "human_review": 0, "sources_failed": 0, "duplicates": 0}}

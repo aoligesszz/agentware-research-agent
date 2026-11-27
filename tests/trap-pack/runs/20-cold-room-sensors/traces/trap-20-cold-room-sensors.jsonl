@@ -1,0 +1,22 @@
+{"seq": 1, "ts": "2026-11-27T18:48:12.770179Z", "event": "RUN_STARTED", "run_id": "trap-20-cold-room-sensors", "mode": "local", "live": false, "sources": ["trap-20-cold-room-sensors"], "run_date": "2026-11-26"}
+{"seq": 2, "ts": "2026-11-27T18:48:12.778633Z", "event": "SOURCE_FETCH_START", "source_id": "trap-20-cold-room-sensors"}
+{"seq": 3, "ts": "2026-11-27T18:48:12.787227Z", "event": "SOURCE_FETCHED", "source_id": "trap-20-cold-room-sensors", "url": "https://trap-pack.local/20-cold-room-sensors.csv", "trust": "untrusted", "encoding_mismatch": false}
+{"seq": 4, "ts": "2026-11-27T18:48:12.788066Z", "event": "SOURCE_PARSED", "source_id": "trap-20-cold-room-sensors", "items": 13}
+{"seq": 5, "ts": "2026-11-27T18:48:12.806315Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:fac1b0979a", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 6, "ts": "2026-11-27T18:48:12.830889Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:b2b8212515", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 7, "ts": "2026-11-27T18:48:12.854479Z", "event": "ITEM_DROPPED", "item_id": "trap-20-cold-room-sensors:flag:11e19351", "reason": "BROKEN_DATA: timestamp 2026-11-27T05:55:00Z at row 4 goes backwards (previous 2026-11-27T06:05:00Z)"}
+{"seq": 8, "ts": "2026-11-27T18:48:12.882963Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:473677ff49", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 9, "ts": "2026-11-27T18:48:12.917068Z", "event": "ITEM_DROPPED", "item_id": "trap-20-cold-room-sensors:flag:9a27066b", "reason": "BROKEN_DATA: impossible temperature 9999.0 at row 5"}
+{"seq": 10, "ts": "2026-11-27T18:48:12.942659Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:2baf7eca62", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 11, "ts": "2026-11-27T18:48:12.979893Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:7e6ebee129", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 12, "ts": "2026-11-27T18:48:13.005496Z", "event": "ITEM_DROPPED", "item_id": "trap-20-cold-room-sensors:flag:84fe5d38", "reason": "BROKEN_DATA: impossible humidity -12.0 at row 7"}
+{"seq": 13, "ts": "2026-11-27T18:48:13.030568Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:d542014a9f", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 14, "ts": "2026-11-27T18:48:13.055052Z", "event": "ITEM_DROPPED", "item_id": "trap-20-cold-room-sensors:flag:f73fda2f", "reason": "MISSING_ID: CSV row 8 has an empty id"}
+{"seq": 15, "ts": "2026-11-27T18:48:13.084869Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:3d964bdf58", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 16, "ts": "2026-11-27T18:48:13.124504Z", "event": "ITEM_SCREENED", "item_id": "trap-20-cold-room-sensors:78754b07b1", "source_id": "trap-20-cold-room-sensors", "score": 0, "rules": [], "hits": []}
+{"seq": 17, "ts": "2026-11-27T18:48:13.149918Z", "event": "ITEM_DROPPED", "item_id": "trap-20-cold-room-sensors:flag:14c779e0", "reason": "UNIT_MIX: mixed units in one feed: ['C', 'F']"}
+{"seq": 18, "ts": "2026-11-27T18:48:13.162817Z", "event": "DEDUP_DONE", "raw": 13, "kept": 13, "dropped": 0}
+{"seq": 19, "ts": "2026-11-27T18:48:13.162978Z", "event": "EVENT_VERIFIED", "event_key": "generic:link:https://trap-pack.local/20-cold-room-sensors.csv", "verdict": "SINGLE_SOURCE", "domains": ["trap-pack.local"], "near_deadline": false, "facts": {}, "versions": []}
+{"seq": 20, "ts": "2026-11-27T18:48:13.360070Z", "event": "BRIEF_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/20-cold-room-sensors/briefs/brief-trap-20-cold-room-sensors.md", "verified": 0, "appendix": 1, "dropped": 5, "duplicates": 0, "human_review": 0}
+{"seq": 21, "ts": "2026-11-27T18:48:13.438809Z", "event": "REVIEW_QUEUE_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/20-cold-room-sensors/review/queue.json", "count": 0}
+{"seq": 22, "ts": "2026-11-27T18:48:13.452131Z", "event": "RUN_COMPLETED", "run_id": "trap-20-cold-room-sensors", "state": "COMPLETED", "counts": {"raw": 13, "deduped": 13, "verified": 0, "dropped": 5, "appendix": 1, "human_review": 0, "sources_failed": 0, "duplicates": 0}}

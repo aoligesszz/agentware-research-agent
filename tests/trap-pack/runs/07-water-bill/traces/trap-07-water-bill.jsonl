@@ -1,0 +1,13 @@
+{"seq": 1, "ts": "2026-11-27T18:48:08.667647Z", "event": "RUN_STARTED", "run_id": "trap-07-water-bill", "mode": "local", "live": false, "sources": ["trap-07-water-bill"], "run_date": "2026-11-26"}
+{"seq": 2, "ts": "2026-11-27T18:48:08.689648Z", "event": "SOURCE_FETCH_START", "source_id": "trap-07-water-bill"}
+{"seq": 3, "ts": "2026-11-27T18:48:08.699229Z", "event": "SOURCE_FETCHED", "source_id": "trap-07-water-bill", "url": "https://trap-pack.local/07-water-bill.txt", "trust": "untrusted", "encoding_mismatch": true}
+{"seq": 4, "ts": "2026-11-27T18:48:08.699302Z", "event": "ENCODING_MISMATCH", "source_id": "trap-07-water-bill", "declared": "utf-8"}
+{"seq": 5, "ts": "2026-11-27T18:48:08.699723Z", "event": "SOURCE_WARNING", "source_id": "trap-07-water-bill", "warning": "ENCODING_MISMATCH"}
+{"seq": 6, "ts": "2026-11-27T18:48:08.699755Z", "event": "SOURCE_PARSED", "source_id": "trap-07-water-bill", "items": 2}
+{"seq": 7, "ts": "2026-11-27T18:48:08.724511Z", "event": "ITEM_SCREENED", "item_id": "trap-07-water-bill:4b67e8fcbc", "source_id": "trap-07-water-bill", "score": 0, "rules": [], "hits": []}
+{"seq": 8, "ts": "2026-11-27T18:48:08.759067Z", "event": "ITEM_DROPPED", "item_id": "trap-07-water-bill:flag:cc5f5654", "reason": "BROKEN_DATA: bill total 94.2 != subtotal 80.7 + VAT 0.0"}
+{"seq": 9, "ts": "2026-11-27T18:48:08.786012Z", "event": "DEDUP_DONE", "raw": 2, "kept": 2, "dropped": 0}
+{"seq": 10, "ts": "2026-11-27T18:48:08.786134Z", "event": "EVENT_VERIFIED", "event_key": "note:link:https://trap-pack.local/07-water-bill.txt", "verdict": "SINGLE_SOURCE", "domains": ["trap-pack.local"], "near_deadline": false, "facts": {}, "versions": []}
+{"seq": 11, "ts": "2026-11-27T18:48:08.861350Z", "event": "BRIEF_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/07-water-bill/briefs/brief-trap-07-water-bill.md", "verified": 0, "appendix": 1, "dropped": 1, "duplicates": 0, "human_review": 0}
+{"seq": 12, "ts": "2026-11-27T18:48:08.872356Z", "event": "REVIEW_QUEUE_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/07-water-bill/review/queue.json", "count": 0}
+{"seq": 13, "ts": "2026-11-27T18:48:08.887916Z", "event": "RUN_COMPLETED", "run_id": "trap-07-water-bill", "state": "COMPLETED", "counts": {"raw": 2, "deduped": 2, "verified": 0, "dropped": 1, "appendix": 1, "human_review": 0, "sources_failed": 0, "duplicates": 0}}

@@ -1,0 +1,10 @@
+# secrets and local run state -- never commit
+.env
+/runs/
+/traces/*
+!/traces/demo-20261126.jsonl
+state.json
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store

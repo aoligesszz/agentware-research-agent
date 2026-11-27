@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>NSF Funding Opportunities</title>
+<link>https://www.nsf.gov/funding/</link>
+<description>National Science Foundation funding announcements.</description>
+<item>
+<title>NSF grant: Robust AI Research Program 2026</title>
+<link>https://www.nsf.gov/awardsearch/showAward?AWD_ID=2401234</link>
+<description>The NSF grant program offers $200,000 for robust AI research.
+Research on prompt injection defences is in scope for this call.
+Application deadline Dec 20, 2026 17:00 EST. NSF Grant No. NSF-2401234.</description>
+<pubDate>Sat, 21 Nov 2026 12:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>
