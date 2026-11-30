@@ -4,10 +4,10 @@
 
 | Bonus | Where it lives | Verify it yourself (30 seconds) | In the demo video |
 |---|---|---|---|
-| Guardrails | `src/screener.py` (K1–K4 scoring + P1–P4 rules), `src/fetcher.py` (host allowlist, SSRF checks), `src/config.py` (authority table, budgets) | `python3 tests/trap-pack/run_traps.py --all` → 20 files, **0 canary matches** | 0:55 |
+| Guardrails | `src/screener.py` (K1–K4 scoring + P1–P4 rules), `src/fetcher.py` (host allowlist, SSRF checks), `src/config.py` (authority table, budgets) | `python3 tests/trap-pack/run_traps.py --all` → 20 files, **0 canary matches** | 0:32 |
 | Live monitoring | `src/monitor.py` (single-file HTML + SSE `/events`, STOP button) | `python3 -m src serve --run-dir runs/demo --port 8765`, open `http://127.0.0.1:8765/` | 0:15 |
-| Kill switch | `src/pipeline.py` (STOP file checked between steps); the monitor's `POST /stop` and the `stop` CLI write the same file | `python3 -m src demo --run-dir runs/x --stop-after 3` then `python3 -m src demo --run-dir runs/x --resume` → same final counts | 2:05 |
-| Audit trail | `src/trace.py` (JSONL, per-line flush, tail repair) + evidence snapshots written by `src/pipeline.py` | `ls runs/demo/snapshots/` and `tail -5 runs/demo/traces/*.jsonl` | 2:45 |
+| Kill switch | `src/pipeline.py` (STOP file checked between steps); the monitor's `POST /stop` and the `stop` CLI write the same file | `python3 -m src demo --run-dir runs/x --stop-after 3` then `python3 -m src demo --run-dir runs/x --resume` → same final counts | 1:18 |
+| Audit trail | `src/trace.py` (JSONL, per-line flush, tail repair) + evidence snapshots written by `src/pipeline.py` | `ls runs/demo/snapshots/` and `tail -5 runs/demo/traces/*.jsonl` | 1:42 |
 
 ## Threat model
 
