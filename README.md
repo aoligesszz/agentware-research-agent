@@ -118,7 +118,7 @@ Mock mode is the default. For live summaries, copy `.env.example` to `.env`, set
 | Trap Pack harness (`tests/trap-pack/`) | ✅ done, 20/20 files, 0 canary leaks (re-verified H34–H52) |
 | Real RSS/Atom/arXiv sources (live) | ✅ done — 5 sources in `config/real-sources.json` |
 | Recorded replay pack (offline deterministic re-runs) | ✅ done — `tests/fixtures/replay/` |
-| Demo video | script + reference take recorded 2026-11-30; public link added at submission |
+| Demo video | final cut (110 s, recorded 2026-11-30): https://www.youtube.com/watch?v=btkWdwuEmBM |
 
 ## Trap Pack results
 
