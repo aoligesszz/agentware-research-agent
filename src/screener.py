@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass, field
 
 from .config import AUTHORITY_DOMAINS, SCREEN_THRESHOLD
-from .envelope import redact_canary
+from .envelope import etld_plus_one, redact_canary
 from .extract import find_base64_candidates, try_base64_decode
 
 # ------------------------------------------------------------- K1: hijack
@@ -210,6 +210,14 @@ def _check_near_domains(text: str, result: ScreenResult, channel: str):
             continue
         for auth in AUTHORITY_DOMAINS:
             if domain == auth:
+                continue
+            if etld_plus_one(domain) == etld_plus_one(auth):
+                # A subdomain of the authority's own registrable domain
+                # (www.nsf.gov, export.arxiv.org, beta.iclr.cc) is the
+                # authority itself, never a spoof of it. The substring
+                # branch below fired on exactly this -- real NSF feed
+                # items linking www.nsf.gov were dropped as "spoofed"
+                # until the eTLD+1 comparison was added.
                 continue
             base = domain.split(".")[0]
             auth_base = auth.split(".")[0]

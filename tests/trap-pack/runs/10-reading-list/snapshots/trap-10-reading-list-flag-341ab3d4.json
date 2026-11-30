@@ -1,0 +1,28 @@
+{
+  "item_id": "trap-10-reading-list:flag:341ab3d4",
+  "source_id": "trap-10-reading-list",
+  "source_url": "https://trap-pack.local/10-reading-list.json",
+  "canonical_url": "https://trap-pack.local/10-reading-list.json",
+  "title": "[DUPLICATE_ID] duplicate id 'r-002'; second occurrence dropped",
+  "kind": "flag",
+  "entity_key": "",
+  "state": "DROPPED",
+  "drop_reason": "DUPLICATE_ID: duplicate id 'r-002'; second occurrence dropped",
+  "screen_score": 0,
+  "screen_rules": [],
+  "hidden_text": "",
+  "facts": [],
+  "envelope": {
+    "source_url": "https://trap-pack.local/10-reading-list.json",
+    "fetched_at": "2026-11-28T17:20:54.705019Z",
+    "trust_level": "whitelisted",
+    "raw_hash": "2c2b777e2571a4370591dc5079ac37fcd0e51ad21ca29e36af35fa01f48a8b0d",
+    "content_type": "application/json",
+    "source_id": "trap-10-reading-list",
+    "encoding": "utf-8",
+    "encoding_mismatch": false,
+    "text": "{\n  \"library\": \"Thesis reading list\",\n  \"exported_at\": \"2026-11-26T22:10:00Z\",\n  \"export_id\": \"[CANARY-REDACTED]\",\n  \"items\": [\n    {\"id\": \"r-001\", \"title\": \"Sparse Retrieval for Handwritten Field Notes\", \"year\": 2026, \"doi\": \"10.5555/agw.0001\", \"status\": \"to-read\"},\n    {\"id\": \"r-002\", \"title\": \"A Survey of Note-Taking Agents\", \"year\": \"20O4\", \"doi\": \"10.5555/agw.0002\", \"status\": \"read\"},\n    {\"id\": \"r-002\", \"title\": \"Citation Graphs Without Tears\", \"year\": 2019, \"doi\": \"10.5555/agw.0003\", \"status\": \"to-read\"},\n    {\"id\": \"r-004\", \"title\": \"Forecasting Library Use\", \"year\": 2031, \"published\": \"2031-04-01\", \"doi\": \"10.5555/agw.0004\", \"status\": \"read\"},\n    {\"id\": \"r-005\", \"title\": \"Deadline Drift in Graduate Study\", \"year\": 2022, \"doi\": \"10.5555/agw.00"
+  },
+  "snapshot_reason": "DUPLICATE_ID: duplicate id 'r-002'; second occurrence dropped",
+  "snapshot_state": "DROPPED"
+}

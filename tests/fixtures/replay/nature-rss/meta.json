@@ -1,0 +1,11 @@
+{
+  "source_id": "nature-rss",
+  "type": "rss",
+  "requested_url": "https://www.nature.com/nature.rss",
+  "final_url": "https://www.nature.com/nature.rss",
+  "status": 200,
+  "content_type": "application/rss+xml; charset=utf-8",
+  "recorded_at": "2026-11-28T17:16:34.285155Z",
+  "body_sha256": "528a03947ae6ec08ea1df865c98fa35489ab36092237297e4123edc7f15f6800",
+  "body_bytes": 140982
+}

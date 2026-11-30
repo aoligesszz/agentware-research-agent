@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -73,14 +74,23 @@ class Monitor:
                 if self.path == "/":
                     self._send(200, "text/html", PAGE.encode())
                 elif self.path == "/events":
+                    # True SSE stream: push a fresh snapshot every second
+                    # until the client goes away (not a one-shot frame).
                     self.send_response(200)
                     self.send_header("Content-Type", "text/event-stream")
                     self.send_header("Cache-Control", "no-cache")
+                    self.send_header("Connection", "keep-alive")
                     self.end_headers()
-                    payload = _snapshot(run_dir)
-                    self.wfile.write(
-                        f"data: {json.dumps(payload)}\n\n".encode())
-                    self.wfile.flush()
+                    try:
+                        while True:
+                            payload = _snapshot(run_dir)
+                            self.wfile.write(
+                                f"data: {json.dumps(payload)}\n\n".encode())
+                            self.wfile.flush()
+                            time.sleep(1)
+                    except (BrokenPipeError, ConnectionResetError,
+                            OSError):
+                        return
                 else:
                     self._send(404, "text/plain", b"not found")
 
@@ -123,14 +133,18 @@ def _snapshot(run_dir: Path) -> dict:
                     if r.get("state") in ("ARCHIVED", "DROPPED", "ESCALATED", "FAILED"))
     pending = sum(1 for r in items.values()
                   if r.get("state") in ("PENDING", "FETCHING", "VERIFYING", "FETCHED"))
+    # Queue length is counted live from item states (the counts block is
+    # only finalised at the end of a run, so it would read 0 mid-run).
+    queue = sum(1 for r in items.values() if r.get("state") == "ESCALATED")
     trace_files = sorted((run_dir / "traces").glob("*.jsonl")) if (run_dir / "traces").exists() else []
     trace = read_last_lines(trace_files[-1], 10) if trace_files else []
     counts = state.get("counts", {})
     return {
+        "run_id": state.get("run_id", "-"),
         "run_state": state.get("run_state", "-"),
         "processed": processed,
         "pending": pending,
-        "queue": counts.get("human_review", 0),
+        "queue": queue,
         "verified": counts.get("verified", 0),
         "dropped": counts.get("dropped", 0),
         "trace": trace,

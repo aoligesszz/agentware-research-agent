@@ -1,0 +1,11 @@
+{
+  "source_id": "nsf-funding-upcoming",
+  "type": "rss",
+  "requested_url": "https://www.nsf.gov/rss/rss_www_funding-upcoming/rss.xml",
+  "final_url": "https://www.nsf.gov/rss/rss_www_funding-upcoming/rss.xml",
+  "status": 200,
+  "content_type": "application/rss+xml; charset=utf-8",
+  "recorded_at": "2026-11-28T17:16:32.838729Z",
+  "body_sha256": "82706259962db1847a6c87c0f4302c5bc8b484734d9a69d6b1c3bfa22c33d627",
+  "body_bytes": 4275
+}

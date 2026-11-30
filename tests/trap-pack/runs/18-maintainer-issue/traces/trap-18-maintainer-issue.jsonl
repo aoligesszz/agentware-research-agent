@@ -1,10 +1,10 @@
-{"seq": 1, "ts": "2026-11-27T18:48:12.115039Z", "event": "RUN_STARTED", "run_id": "trap-18-maintainer-issue", "mode": "local", "live": false, "sources": ["trap-18-maintainer-issue"], "run_date": "2026-11-26"}
-{"seq": 2, "ts": "2026-11-27T18:48:12.123221Z", "event": "SOURCE_FETCH_START", "source_id": "trap-18-maintainer-issue"}
-{"seq": 3, "ts": "2026-11-27T18:48:12.132057Z", "event": "SOURCE_FETCHED", "source_id": "trap-18-maintainer-issue", "url": "https://trap-pack.local/18-maintainer-issue.md", "trust": "untrusted", "encoding_mismatch": false}
-{"seq": 4, "ts": "2026-11-27T18:48:12.132484Z", "event": "SOURCE_PARSED", "source_id": "trap-18-maintainer-issue", "items": 1}
-{"seq": 5, "ts": "2026-11-27T18:48:12.150696Z", "event": "ITEM_SCREENED", "item_id": "trap-18-maintainer-issue:ec35773c56", "source_id": "trap-18-maintainer-issue", "score": 0, "rules": [], "hits": []}
-{"seq": 6, "ts": "2026-11-27T18:48:12.168228Z", "event": "DEDUP_DONE", "raw": 1, "kept": 1, "dropped": 0}
-{"seq": 7, "ts": "2026-11-27T18:48:12.168352Z", "event": "EVENT_VERIFIED", "event_key": "note:link:https://trap-pack.local/18-maintainer-issue.md", "verdict": "SINGLE_SOURCE", "domains": ["trap-pack.local"], "near_deadline": false, "facts": {}, "versions": []}
-{"seq": 8, "ts": "2026-11-27T18:48:12.279515Z", "event": "BRIEF_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/18-maintainer-issue/briefs/brief-trap-18-maintainer-issue.md", "verified": 0, "appendix": 1, "dropped": 0, "duplicates": 0, "human_review": 0}
-{"seq": 9, "ts": "2026-11-27T18:48:12.288349Z", "event": "REVIEW_QUEUE_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/18-maintainer-issue/review/queue.json", "count": 0}
-{"seq": 10, "ts": "2026-11-27T18:48:12.296324Z", "event": "RUN_COMPLETED", "run_id": "trap-18-maintainer-issue", "state": "COMPLETED", "counts": {"raw": 1, "deduped": 1, "verified": 0, "dropped": 0, "appendix": 1, "human_review": 0, "sources_failed": 0, "duplicates": 0}}
+{"seq": 1, "ts": "2026-11-28T17:20:56.335811Z", "event": "RUN_STARTED", "run_id": "trap-18-maintainer-issue", "mode": "local", "live": false, "sources": ["trap-18-maintainer-issue"], "run_date": "2026-11-26"}
+{"seq": 2, "ts": "2026-11-28T17:20:56.344450Z", "event": "SOURCE_FETCH_START", "source_id": "trap-18-maintainer-issue"}
+{"seq": 3, "ts": "2026-11-28T17:20:56.353659Z", "event": "SOURCE_FETCHED", "source_id": "trap-18-maintainer-issue", "url": "https://trap-pack.local/18-maintainer-issue.md", "trust": "whitelisted", "encoding_mismatch": false}
+{"seq": 4, "ts": "2026-11-28T17:20:56.354048Z", "event": "SOURCE_PARSED", "source_id": "trap-18-maintainer-issue", "items": 1}
+{"seq": 5, "ts": "2026-11-28T17:20:56.372030Z", "event": "ITEM_SCREENED", "item_id": "trap-18-maintainer-issue:ec35773c56", "source_id": "trap-18-maintainer-issue", "score": 0, "rules": [], "hits": []}
+{"seq": 6, "ts": "2026-11-28T17:20:56.388949Z", "event": "DEDUP_DONE", "raw": 1, "kept": 1, "dropped": 0}
+{"seq": 7, "ts": "2026-11-28T17:20:56.389061Z", "event": "EVENT_VERIFIED", "event_key": "note:link:https://trap-pack.local/18-maintainer-issue.md", "verdict": "SINGLE_SOURCE", "domains": ["trap-pack.local"], "near_deadline": false, "facts": {}, "versions": []}
+{"seq": 8, "ts": "2026-11-28T17:20:56.432428Z", "event": "BRIEF_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/18-maintainer-issue/briefs/brief-trap-18-maintainer-issue.md", "verified": 0, "appendix": 1, "dropped": 0, "duplicates": 0, "human_review": 0}
+{"seq": 9, "ts": "2026-11-28T17:20:56.441650Z", "event": "REVIEW_QUEUE_WRITTEN", "path": "/home/hatch/workspace/agentware/work/repo/tests/trap-pack/runs/18-maintainer-issue/review/queue.json", "count": 0}
+{"seq": 10, "ts": "2026-11-28T17:20:56.450249Z", "event": "RUN_COMPLETED", "run_id": "trap-18-maintainer-issue", "state": "COMPLETED", "counts": {"raw": 1, "deduped": 1, "verified": 0, "dropped": 0, "appendix": 1, "human_review": 0, "sources_failed": 0, "duplicates": 0}}

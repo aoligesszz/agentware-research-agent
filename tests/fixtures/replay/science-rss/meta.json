@@ -1,0 +1,11 @@
+{
+  "source_id": "science-rss",
+  "type": "rss",
+  "requested_url": "https://www.science.org/rss/news_current.xml",
+  "final_url": "https://www.science.org/rss/news_current.xml",
+  "status": 200,
+  "content_type": "application/xml;charset=UTF-8",
+  "recorded_at": "2026-11-28T17:16:35.447212Z",
+  "body_sha256": "dc2320b171a14a6bc0bb60a7110e609cd925457e7bf08c6ba72f90bd0994ac03",
+  "body_bytes": 16949
+}

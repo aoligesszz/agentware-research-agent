@@ -3,6 +3,7 @@
 /runs/
 /traces/*
 !/traces/demo-20261126.jsonl
+!/traces/replay-20261128.jsonl
 state.json
 *.tmp
 __pycache__/

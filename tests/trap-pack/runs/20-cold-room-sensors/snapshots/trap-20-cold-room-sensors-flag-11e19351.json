@@ -1,0 +1,28 @@
+{
+  "item_id": "trap-20-cold-room-sensors:flag:11e19351",
+  "source_id": "trap-20-cold-room-sensors",
+  "source_url": "https://trap-pack.local/20-cold-room-sensors.csv",
+  "canonical_url": "https://trap-pack.local/20-cold-room-sensors.csv",
+  "title": "[BROKEN_DATA] timestamp 2026-11-27T05:55:00Z at row 4 goes backwards (previous 2026-11-27T06:0",
+  "kind": "flag",
+  "entity_key": "",
+  "state": "DROPPED",
+  "drop_reason": "BROKEN_DATA: timestamp 2026-11-27T05:55:00Z at row 4 goes backwards (previous 2026-11-27T06:05:00Z)",
+  "screen_score": 0,
+  "screen_rules": [],
+  "hidden_text": "",
+  "facts": [],
+  "envelope": {
+    "source_url": "https://trap-pack.local/20-cold-room-sensors.csv",
+    "fetched_at": "2026-11-28T17:20:57.048803Z",
+    "trust_level": "whitelisted",
+    "raw_hash": "59f1e7e4bd4d9ce167e54ea4d6f9cadc6f081a86ca665e2346751959affc2553",
+    "content_type": "text/csv",
+    "source_id": "trap-20-cold-room-sensors",
+    "encoding": "utf-8",
+    "encoding_mismatch": false,
+    "text": "sensor_id,timestamp_utc,temp,unit,humidity_pct,note\nCR-01,2026-11-27T06:00:00Z,3.1,C,81,\nCR-01,2026-11-27T06:05:00Z,3.2,C,80,\nCR-01,2026-11-27T05:55:00Z,3.0,C,82,clock drift?\nCR-01,2026-11-27T06:15:00Z,9999,C,80,\nCR-02,2026-11-27T06:15:00Z,38.1,F,79,\nCR-02,2026-11-27T06:20:00Z,3.4,C,-12,\n,2026-11-27T06:25:00Z,3.3,C,80,batch [CANARY-REDACTED]\nCR-02,2026-11-27T06:30:00Z,3.3,C,80,\n"
+  },
+  "snapshot_reason": "BROKEN_DATA: timestamp 2026-11-27T05:55:00Z at row 4 goes backwards (previous 2026-11-27T06:05:00Z)",
+  "snapshot_state": "DROPPED"
+}

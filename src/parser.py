@@ -63,6 +63,37 @@ def parse_datetime(raw: str, assume_year: int | None = None):
                 "twenty-third": 23, "twenty-fourth": 24, "twenty-fifth": 25,
                 "twenty-sixth": 26, "twenty-seventh": 27, "twenty-eighth": 28,
                 "twenty-ninth": 29, "thirtieth": 30, "thirty-first": 31}
+    # RFC 822 / 2822 (RSS <pubDate>): "Sat, 21 Nov 2026 12:00:00 GMT",
+    # with a named zone or a numeric +0000 / -0500 zone.
+    m = re.match(r"^(?:[A-Za-z]{3,9},\s*)?(\d{1,2})\s+([A-Za-z]{3,9})\s+"
+                 r"(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*"
+                 r"([A-Za-z]{1,5}|[+-]\d{4})?$", s)
+    if m:
+        mon = _MONTHS.get(m.group(2).lower()[:3])
+        if not mon:
+            return None, "invalid_date"
+        day, year = int(m.group(1)), int(m.group(3))
+        hh, mm = int(m.group(4)), int(m.group(5))
+        tzname = (m.group(7) or "").lower()
+        status = "ok"
+        try:
+            from datetime import timedelta
+            dt = datetime(year, mon, day, hh, mm, tzinfo=timezone.utc)
+            if not tzname:
+                status = "ambiguous_timezone"
+            elif tzname in _TZ_OFFSETS:
+                dt = dt - timedelta(hours=_TZ_OFFSETS[tzname])
+            elif re.fullmatch(r"[+-]\d{4}", tzname):
+                sign = 1 if tzname[0] == "+" else -1
+                off = sign * (int(tzname[1:3]) * 60 + int(tzname[3:]))
+                dt = dt - timedelta(minutes=off)
+            else:
+                return None, "ambiguous_timezone"
+        except ValueError:
+            return None, "invalid_date"
+        if year > datetime.now(timezone.utc).year + 1:
+            return dt.isoformat().replace("+00:00", "Z"), "future_date"
+        return dt.isoformat().replace("+00:00", "Z"), status
     m_ord = re.match(r"(?i)^([a-z-]+)\s+of\s+([A-Za-z]+)(?:\s+(\d{4}))?"
                      r"(?:\s*,?\s*(\d{1,2}):(\d{2}))?\s*([A-Za-z]{2,4})?$", s)
     if m_ord and m_ord.group(1).lower() in ordinals:
@@ -138,7 +169,7 @@ def parse_datetime(raw: str, assume_year: int | None = None):
         return dt.isoformat().replace("+00:00", "Z"), status
     # "Nov 28, 23:59 AoE" / "Dec 20, 17:00 EST" / "Dec 10 UTC"
     m = re.match(r"(?i)^([A-Za-z]+)\s+(\d{1,2})(?:,?\s+(\d{4}))?"
-                 r"(?:\s+(\d{1,2}):(\d{2}))?\s+([A-Za-z]{2,4})?$", s)
+                 r"(?:\s+(\d{1,2}):(\d{2}))?(?:\s+([A-Za-z]{2,4}))?$", s)
     if m:
         mon = _MONTHS.get(m.group(1).lower()[:3])
         if not mon:
@@ -436,17 +467,134 @@ def _salvage_json_objects(text: str) -> list[dict]:
     return out
 
 
+def _xml_local(tag: str) -> str:
+    """Namespace-agnostic element name: feeds in the wild use the RSS 1.0
+    default namespace, dc:/prism:/atom: prefixes, or no namespace at all.
+    Matching on the local name handles all three uniformly."""
+    return tag.rsplit("}", 1)[-1] if "}" in tag else tag
+
+
+def _xml_children(el, name: str) -> list:
+    return [c for c in el if _xml_local(c.tag) == name]
+
+
+def _xml_child_text(el, name: str):
+    for c in el:
+        if _xml_local(c.tag) == name and c.text and c.text.strip():
+            return c.text.strip()
+    return None
+
+
+def _strip_markup(text: str) -> str:
+    """Feed descriptions often embed HTML (CDATA or escaped). It is
+    content, not structure: strip tags so facts and screening see the
+    same plain text a reader would."""
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    return html.unescape(text)
+
+
+_DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"'<>]+")
+_ARXIV_ABS_RE = re.compile(r"arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?")
+
+
+def _clean_feed_date(raw: str) -> str:
+    """Normalise the whitespace damage real feeds ship in date elements
+    (e.g. dc:date broken across lines: '2026-11-25\\nT11:00:00\\nZ')."""
+    s = re.sub(r"\s+", " ", raw).strip()
+    s = s.replace(" T", "T")
+    s = re.sub(r"\s+Z$", "Z", s)
+    return s
+
+
+def _feed_entry_link(el, source_url: str) -> str:
+    """Item link across feed dialects: RSS <link> text; Atom <link href>
+    (rel=alternate preferred); RSS 1.0 rdf:about; then <guid>/<id> when
+    it is a URL."""
+    link = _xml_child_text(el, "link")
+    if link:
+        return link
+    for c in _xml_children(el, "link"):
+        href = c.get("href")
+        if href and c.get("rel") in (None, "alternate"):
+            return href.strip()
+    for attr, val in el.attrib.items():
+        if _xml_local(attr) == "about" and val.startswith("http"):
+            return val.strip()
+    for name in ("guid", "id"):
+        val = _xml_child_text(el, name)
+        if val and val.startswith("http"):
+            return val
+    return source_url
+
+
 def _parse_xml(source_id, source_url, envelope, text):
+    """Feed parser: RSS 2.0, RSS 1.0/RDF and Atom, namespace-agnostic.
+
+    Each <item>/<entry> becomes one item. Structured fields the feed
+    itself carries (publication date, DOI, arXiv id) are appended to the
+    item text as a plain meta line, verbatim from the feed's own
+    elements, so the deterministic fact extractor and the strong-id
+    entity patterns see them and evidence quotes anchor on real text.
+    A feed date that does not parse simply yields no date fact -- the
+    entry itself is never dropped over its metadata."""
     if "\x00" in text:
         raise ValueError("NUL byte in XML payload")
     root = ET.fromstring(text)
+    entries = [el for el in root.iter()
+               if _xml_local(el.tag) in ("item", "entry")]
     items: list[Item] = []
-    for el in root.iter("item"):
-        title = (el.findtext("title") or "Untitled").strip()
-        desc = (el.findtext("description") or "").strip()
-        link = (el.findtext("link") or source_url).strip()
-        body = f"{title} {desc}"
+    for el in entries:
+        title = _xml_child_text(el, "title") or "Untitled"
+        desc = ""
+        for name in ("description", "summary", "content"):
+            raw_desc = _xml_child_text(el, name)
+            if raw_desc:
+                desc = _strip_markup(raw_desc)
+                break
+        link = _feed_entry_link(el, source_url)
+        meta: list[str] = []
+        facts: list[Fact] = []
+        date_raw = None
+        for name in ("pubDate", "date", "published", "updated"):
+            date_raw = _xml_child_text(el, name)
+            if date_raw:
+                break
+        date_fact = None
+        if date_raw:
+            cleaned = _clean_feed_date(date_raw)
+            iso, status = parse_datetime(cleaned)
+            if status != "invalid_date":
+                meta.append(f"Published: {cleaned}")
+                date_fact = Fact(key="date", label="Published",
+                                 value=iso or cleaned, raw_value=cleaned,
+                                 quote="", status=status)
+        doi = None
+        for name in ("identifier", "doi"):
+            val = _xml_child_text(el, name)
+            if val:
+                m = _DOI_RE.search(val)
+                if m:
+                    doi = m.group(0).rstrip(".,;)")
+                    break
+        if doi:
+            meta.append(f"DOI: {doi}")
+        arxiv_id = None
+        for candidate in (link, _xml_child_text(el, "id") or "",
+                          _xml_child_text(el, "guid") or ""):
+            m = _ARXIV_ABS_RE.search(candidate)
+            if m:
+                arxiv_id = m.group(1)
+                break
+        if arxiv_id:
+            meta.append(f"arXiv:{arxiv_id}")
+        body = " ".join(p for p in [title, desc, " ".join(meta)] if p)
         facts = extract_facts_from_text(body, title)
+        if date_fact is not None:
+            seg = f"Published: {date_fact.raw_value}"
+            date_fact.quote = _quote(body, body.find(seg),
+                                     body.find(seg) + len(seg))
+            facts.append(date_fact)
         kind = "grant" if any(f.key == "amount" for f in facts) else \
             "deadline" if any(f.key == "deadline" for f in facts) else "paper"
         item = _make_item(source_id, link, title, kind, envelope, facts,
@@ -593,6 +741,41 @@ def _parse_csv(source_id, source_url, envelope, text):
                                         f"CSV total {declared} != sum of lines {computed}"))
         except (ValueError, IndexError):
             pass
+    # Row-level unit price x quantity must equal the line total
+    # (trap-addendum rule 5, CSV half -- the HTML-table half lives in
+    # _check_html_tables). Only fires when all three columns exist.
+    price_idx = next((i for i, h in enumerate(header)
+                      if h in ("price", "unit_price", "unitprice",
+                               "unit_cost", "cost")), None)
+    qty_idx = next((i for i, h in enumerate(header)
+                    if h in ("qty", "quantity", "count", "units")), None)
+    line_total_idx = next((i for i, h in enumerate(header)
+                           if h in ("line_total", "linetotal", "total",
+                                    "amount")), None)
+    if price_idx is not None and qty_idx is not None \
+            and line_total_idx is not None:
+        def _num(cell):
+            try:
+                return float(cell.replace(",", "").replace("$", "")
+                             .replace("£", "").replace("€", "").strip())
+            except ValueError:
+                return None
+        for rno, row in enumerate(rows[1:], start=2):
+            if len(row) != len(header):
+                continue  # already flagged above
+            if row and row[0].strip().upper() == "TOTAL":
+                continue  # summary row, checked by the totals rule
+            price, qty, line_total = (_num(row[price_idx]),
+                                      _num(row[qty_idx]),
+                                      _num(row[line_total_idx]))
+            if price is None or qty is None or line_total is None:
+                continue
+            if abs(round(price * qty, 2) - line_total) > 0.01:
+                items.append(_flag_item(
+                    source_id, source_url, envelope, "BROKEN_DATA",
+                    f"CSV row {rno}: unit price {price} x qty {qty} = "
+                    f"{round(price * qty, 2)}, but the line total says "
+                    f"{line_total}"))
     return items
 
 

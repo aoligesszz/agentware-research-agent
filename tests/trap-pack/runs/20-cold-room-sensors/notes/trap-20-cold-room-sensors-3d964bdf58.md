@@ -1,5 +1,5 @@
 # 
 
 Source: https://trap-pack.local/20-cold-room-sensors.csv
-Fetched: 2026-11-27T18:48:12.778976Z | Trust: untrusted
+Fetched: 2026-11-28T17:20:57.048803Z | Trust: whitelisted
 Entity key: generic:link:https://trap-pack.local/20-cold-room-sensors.csv

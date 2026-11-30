@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:enc="http://purl.oclc.org/net/rss_2.0/enc/" xmlns:cc="http://web.resource.org/cc/" xmlns="http://purl.org/rss/1.0/"><channel rdf:about="https://www.science.org"><title>Latest News from Science Magazine</title><description>Keyword search result for Alerts: News Weekly Headlines -- New results matching your keyword search query (updated daily).</description><link>https://www.science.org</link><dc:publisher>AAAS</dc:publisher><dc:language>en-US</dc:language><prism:publicationName></prism:publicationName><items><rdf:Seq><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.z4b6zr6/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.zg12ej9/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.zlqi5r0/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.zoby3cc/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.ztxq4wi/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.z126pyy/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.z9ow10b/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.zix00cr/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.zn6tldv/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li><rdf:li rdf:resource="https://www.science.org/do/10.1126/science.zrgaw7m/full/?af=RAllField=*:*&amp;content=digitalObject&amp;target=multi-concept-digital-object-search&amp;pageSize=10&amp;sortBy=Earliest&amp;ConceptID=505196"></rdf:li></rdf:Seq></items></channel><image rdf:about="http://www.atypon.com/images/atypon_logo_small.gif"><title>Atypon Systems</title><url>http://www.atypon.com/images/atypon_logo_small.gif</url><link>http://www.atypon.com</link></image><item rdf:about="https://www.science.org/doi/10.1126/science.z4b6zr6">
+      <title><![CDATA[Strange ‘topological’ wires conduct electricity better the thinner they get]]></title>
+      <link>https://www.science.org/content/article/strange-topological-wires-conduct-electricity-better-thinner-they-get</link>
+      <description><![CDATA[Unusual conductors could someday enable even tinier computer chips by ferrying electrons faster when shrunken down]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.z4b6zr6/rss/media/_20261125_on_electrons_wire.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[Strange ‘topological’ wires conduct electricity better the thinner they get]]></dc:title>
+      <dc:identifier>doi:10.1126/science.z4b6zr6</dc:identifier>
+      <dc:date>2026-11-25
+T11:00:00
+Z</dc:date>
+      <dc:creator>Daniel Garisto</dc:creator>
+      <prism:publicationName><![CDATA[Strange ‘topological’ wires conduct electricity better the thinner they get]]></prism:publicationName>
+      <prism:coverDate>2026-11-25
+T11:00:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-25
+T11:00:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.z4b6zr6</prism:doi>
+      <prism:url>https://www.science.org/content/article/strange-topological-wires-conduct-electricity-better-thinner-they-get</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.zg12ej9">
+      <title><![CDATA[Release of mosquitoes infected with virus-fighting bacteria slashes dengue in children]]></title>
+      <link>https://www.science.org/content/article/release-mosquitoes-infected-virus-fighting-bacteria-slashes-dengue-children</link>
+      <description><![CDATA[Large trial in Brazil confirms the power of <em>Wolbachia</em> to thwart several mosquito-borne viruses]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.zg12ej9/rss/media/_20261124_on_mosquitos_lede.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[Release of mosquitoes infected with virus-fighting bacteria slashes dengue in children]]></dc:title>
+      <dc:identifier>doi:10.1126/science.zg12ej9</dc:identifier>
+      <dc:date>2026-11-25
+T01:15:00
+Z</dc:date>
+      <dc:creator>Kai Kupferschmidt</dc:creator>
+      <prism:publicationName><![CDATA[Release of mosquitoes infected with virus-fighting bacteria slashes dengue in children]]></prism:publicationName>
+      <prism:coverDate>2026-11-25
+T01:15:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-25
+T01:15:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.zg12ej9</prism:doi>
+      <prism:url>https://www.science.org/content/article/release-mosquitoes-infected-virus-fighting-bacteria-slashes-dengue-children</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.zlqi5r0">
+      <title><![CDATA[Europe looks beyond its giant telescope to its next big bet]]></title>
+      <link>https://www.science.org/content/article/europe-looks-beyond-its-giant-telescope-its-next-big-bet</link>
+      <description><![CDATA[With its 39-meter scope nearly complete, the European Southern Observatory weighs bids for a next-generation instrument]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.zlqi5r0/rss/media/_20261126_on_eso_lede.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[Europe looks beyond its giant telescope to its next big bet]]></dc:title>
+      <dc:identifier>doi:10.1126/science.zlqi5r0</dc:identifier>
+      <dc:date>2026-11-25
+T06:00:00
+Z</dc:date>
+      <dc:creator>Daniel Clery</dc:creator>
+      <prism:publicationName><![CDATA[Europe looks beyond its giant telescope to its next big bet]]></prism:publicationName>
+      <prism:coverDate>2026-11-25
+T06:00:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-25
+T06:00:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.zlqi5r0</prism:doi>
+      <prism:url>https://www.science.org/content/article/europe-looks-beyond-its-giant-telescope-its-next-big-bet</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.zoby3cc">
+      <title><![CDATA[Europe’s earliest farmers offered milk to their dead]]></title>
+      <link>https://www.science.org/content/article/europe-s-earliest-farmers-offered-milk-their-dead</link>
+      <description><![CDATA[Pitted ceramic bowls suggest dairy, not booze, was the preferred libation 5300 years ago]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.zoby3cc/rss/media/_20261125_on_milk_offering_lede.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[Europe’s earliest farmers offered milk to their dead]]></dc:title>
+      <dc:identifier>doi:10.1126/science.zoby3cc</dc:identifier>
+      <dc:date>2026-11-25
+T07:01:00
+Z</dc:date>
+      <dc:creator>Andrew Curry</dc:creator>
+      <prism:publicationName><![CDATA[Europe’s earliest farmers offered milk to their dead]]></prism:publicationName>
+      <prism:coverDate>2026-11-25
+T07:01:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-25
+T07:01:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.zoby3cc</prism:doi>
+      <prism:url>https://www.science.org/content/article/europe-s-earliest-farmers-offered-milk-their-dead</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.ztxq4wi">
+      <title><![CDATA[When humans walloped an asteroid, we left a stadium-size crater]]></title>
+      <link>https://www.science.org/content/article/when-humans-walloped-asteroid-we-left-stadium-size-crater</link>
+      <description><![CDATA[European spacecraft Hera surveys damage left in 2022 during a key NASA planetary defense test]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.ztxq4wi/rss/media/_20261125_on_hera.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[When humans walloped an asteroid, we left a stadium-size crater]]></dc:title>
+      <dc:identifier>doi:10.1126/science.ztxq4wi</dc:identifier>
+      <dc:date>2026-11-25
+T12:30:00
+Z</dc:date>
+      <dc:creator>Daniel Clery</dc:creator>
+      <prism:publicationName><![CDATA[When humans walloped an asteroid, we left a stadium-size crater]]></prism:publicationName>
+      <prism:coverDate>2026-11-25
+T12:30:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-25
+T12:30:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.ztxq4wi</prism:doi>
+      <prism:url>https://www.science.org/content/article/when-humans-walloped-asteroid-we-left-stadium-size-crater</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.z126pyy">
+      <title><![CDATA[‘Enormous fear’: Scientist shares arrest by ICE despite pristine paper trail]]></title>
+      <link>https://www.science.org/content/article/enormous-fear-scientist-shares-arrest-ice-despite-pristine-paper-trail</link>
+      <description><![CDATA[Impossible visa timelines and delays left Di Liu vulnerable—and may snare other scholars with legal status who travel domestically]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.z126pyy/rss/media/_20261124_on_professor_ice_lede.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[‘Enormous fear’: Scientist shares arrest by ICE despite pristine paper trail]]></dc:title>
+      <dc:identifier>doi:10.1126/science.z126pyy</dc:identifier>
+      <dc:date>2026-11-24
+T11:05:00
+Z</dc:date>
+      <dc:creator>Rong Xiaoqing</dc:creator>
+      <prism:publicationName><![CDATA[‘Enormous fear’: Scientist shares arrest by ICE despite pristine paper trail]]></prism:publicationName>
+      <prism:coverDate>2026-11-24
+T11:05:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-24
+T11:05:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.z126pyy</prism:doi>
+      <prism:url>https://www.science.org/content/article/enormous-fear-scientist-shares-arrest-ice-despite-pristine-paper-trail</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.z9ow10b">
+      <title><![CDATA[When will insect-size robots be able to fly beyond the lab?]]></title>
+      <link>https://www.science.org/content/article/when-will-insect-size-robots-be-able-fly-beyond-lab</link>
+      <description><![CDATA[With a bit more grit, agility, and independence, the tiny machines could find roles in everything from espionage to search and rescue]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.z9ow10b/rss/media/_20261126_nf_fly.robot_preview.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[When will insect-size robots be able to fly beyond the lab?]]></dc:title>
+      <dc:identifier>doi:10.1126/science.z9ow10b</dc:identifier>
+      <dc:date>2026-11-24
+T10:00:00
+Z</dc:date>
+      <dc:creator>Phie JacobsNoelle Burgess</dc:creator>
+      <prism:publicationName><![CDATA[When will insect-size robots be able to fly beyond the lab?]]></prism:publicationName>
+      <prism:coverDate>2026-11-24
+T10:00:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-24
+T10:00:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.z9ow10b</prism:doi>
+      <prism:url>https://www.science.org/content/article/when-will-insect-size-robots-be-able-fly-beyond-lab</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.zix00cr">
+      <title><![CDATA[Scientists scramble to track lead plume from planned U.S. Army blast]]></title>
+      <link>https://www.science.org/content/article/scientists-scramble-track-lead-plume-planned-u-s-army-blast</link>
+      <description><![CDATA[Unprecedented detonation of lead azide munitions could spread hazardous dust over more than 60 kilometers]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.zix00cr/rss/media/_20261124_on_iowa_explosion_lede.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[Scientists scramble to track lead plume from planned U.S. Army blast]]></dc:title>
+      <dc:identifier>doi:10.1126/science.zix00cr</dc:identifier>
+      <dc:date>2026-11-24
+T06:25:00
+Z</dc:date>
+      <dc:creator>Erik Stokstad</dc:creator>
+      <prism:publicationName><![CDATA[Scientists scramble to track lead plume from planned U.S. Army blast]]></prism:publicationName>
+      <prism:coverDate>2026-11-24
+T06:25:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-24
+T06:25:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.zix00cr</prism:doi>
+      <prism:url>https://www.science.org/content/article/scientists-scramble-track-lead-plume-planned-u-s-army-blast</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.zn6tldv">
+      <title><![CDATA[A ‘Mathathon’ reimagines math in the age of AI]]></title>
+      <link>https://www.science.org/content/article/mathathon-reimagines-math-age-ai</link>
+      <description><![CDATA[After near-collapse, event highlights how mathematicians and AI might coexist]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.zn6tldv/rss/media/_20261124_on_mathathon_lede.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[A ‘Mathathon’ reimagines math in the age of AI]]></dc:title>
+      <dc:identifier>doi:10.1126/science.zn6tldv</dc:identifier>
+      <dc:date>2026-11-24
+T03:15:00
+Z</dc:date>
+      <dc:creator>Celina Zhao</dc:creator>
+      <prism:publicationName><![CDATA[A ‘Mathathon’ reimagines math in the age of AI]]></prism:publicationName>
+      <prism:coverDate>2026-11-24
+T03:15:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-24
+T03:15:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.zn6tldv</prism:doi>
+      <prism:url>https://www.science.org/content/article/mathathon-reimagines-math-age-ai</prism:url>
+</item><item rdf:about="https://www.science.org/doi/10.1126/science.zrgaw7m">
+      <title><![CDATA[U.S. National Academies corrects some, but not all, errors in delayed retractions report]]></title>
+      <link>https://www.science.org/content/article/national-academies-corrects-some-not-all-errors-delayed-retractions-report</link>
+      <description><![CDATA[Some authors of corrected version are dismayed the changes weren’t discussed with them beforehand]]></description>
+
+      <enc:enclosure rdf:resource="https://www.science.org/do/10.1126/science.zrgaw7m/rss/media/_20261124_on_papers.jpg" enc:length="165061" enc:type="image/jpeg" />
+
+
+      <dc:title><![CDATA[U.S. National Academies corrects some, but not all, errors in delayed retractions report]]></dc:title>
+      <dc:identifier>doi:10.1126/science.zrgaw7m</dc:identifier>
+      <dc:date>2026-11-24
+T07:30:00
+Z</dc:date>
+      <dc:creator>Jeffrey Brainard</dc:creator>
+      <prism:publicationName><![CDATA[U.S. National Academies corrects some, but not all, errors in delayed retractions report]]></prism:publicationName>
+      <prism:coverDate>2026-11-24
+T07:30:00
+Z</prism:coverDate>
+      <prism:coverDisplayDate>2026-11-24
+T07:30:00
+Z</prism:coverDisplayDate>
+      <prism:doi>10.1126/science.zrgaw7m</prism:doi>
+      <prism:url>https://www.science.org/content/article/national-academies-corrects-some-not-all-errors-delayed-retractions-report</prism:url>
+</item></rdf:RDF>

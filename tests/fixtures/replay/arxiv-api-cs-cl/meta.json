@@ -1,0 +1,11 @@
+{
+  "source_id": "arxiv-api-cs-cl",
+  "type": "arxiv",
+  "requested_url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.CL&start=0&max_results=5&sortBy=submittedDate&sortOrder=descending",
+  "final_url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.CL&start=0&max_results=5&sortBy=submittedDate&sortOrder=descending",
+  "status": 200,
+  "content_type": "application/atom+xml; charset=utf-8",
+  "recorded_at": "2026-11-28T17:16:30.180674Z",
+  "body_sha256": "612756e4db2891e2b44388f1a9af152f9cccf80eb0f2d3f0337ca68fd88832c6",
+  "body_bytes": 11817
+}

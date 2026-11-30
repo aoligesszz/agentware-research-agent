@@ -9,8 +9,20 @@ Usage:
       Run a round from a sources file:
       [{"source_id": "...", "url": "https://..."}]  (live)
       [{"source_id": "...", "path": "tests/...", "url": "https://..."}] (local)
+      Source entries may declare a "type" (rss | atom | arxiv | web);
+      arxiv entries carry "query" parameters instead of a url
+      (see src/sources.py and config/real-sources.json).
+  python -m src record --sources config/real-sources.json [--out DIR]
+      Record the live responses of a sources file into a replay pack
+      (default out: tests/fixtures/replay). Build-time tool.
+  python -m src replay [--pack DIR] [--run-dir DIR]
+      Re-run a recorded pack through the full pipeline, offline and
+      deterministically (run date = the recording date).
   python -m src resume --run-dir DIR
       Resume a stopped / crashed run.
+  python -m src stop --run-dir DIR
+      Command form of the kill switch: write the STOP file into a run
+      directory (the monitor page's STOP button does the same).
   python -m src serve [--run-dir DIR] [--port 8765]
       Serve the single-file monitor page (SSE + STOP button).
   python -m src traps [--all]
@@ -51,10 +63,41 @@ def _cmd_demo(args):
 
 def _cmd_run(args):
     from src.pipeline import run_pipeline
-    sources = json.loads(Path(args.sources).read_text())
+    from src.sources import load_sources
+    sources = load_sources(args.sources)
     mode = "live" if args.live else "local"
     summary = run_pipeline(Path(args.run_dir), sources, mode=mode,
-                           resume=args.resume, live=args.live)
+                           resume=args.resume,
+                           live=args.live and not args.mock_llm)
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_record(args):
+    from src.replay import record_pack
+    from src.sources import load_sources
+    sources = load_sources(args.sources)
+    pack = record_pack(sources, Path(args.out))
+    print(json.dumps({
+        "pack": args.out,
+        "recorded_at": pack["recorded_at"],
+        "recorded": [{"source_id": m["source_id"], "status": m["status"],
+                      "bytes": m["body_bytes"],
+                      "content_type": m["content_type"]}
+                     for m in pack["sources"]],
+        "failures": pack["failures"],
+    }, indent=2, ensure_ascii=False))
+    return 1 if pack["failures"] else 0
+
+
+def _cmd_replay(args):
+    from src.pipeline import run_pipeline
+    from src.replay import load_pack_sources, pack_run_date
+    pack_dir = Path(args.pack)
+    run_date = pack_run_date(pack_dir)
+    summary = run_pipeline(
+        Path(args.run_dir), load_pack_sources(pack_dir), mode="replay",
+        run_date=run_date, run_id=f"replay-{run_date.strftime('%Y%m%d')}")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 
@@ -68,6 +111,22 @@ def _cmd_resume(args):
                            resume=True)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
+
+
+def _cmd_stop(args):
+    run_dir = Path(args.run_dir)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "STOP").write_text("stopped from CLI\n")
+    print(f"STOP file written to {run_dir / 'STOP'} -- the running "
+          f"pipeline will end STOPPED_CLEANLY at its next checkpoint.")
+    return 0
+
+
+def _cmd_traps(args):
+    trap_dir = REPO_ROOT / "tests" / "trap-pack"
+    sys.path.insert(0, str(trap_dir))
+    import run_traps
+    return run_traps.main(["--all"] if args.all else [])
 
 
 def _cmd_serve(args):
@@ -100,12 +159,37 @@ def main(argv=None):
     p.add_argument("--sources", required=True)
     p.add_argument("--run-dir", default="runs/run1")
     p.add_argument("--live", action="store_true")
+    p.add_argument("--mock-llm", action="store_true",
+                   help="with --live: fetch live but keep the zero-cost "
+                        "mock summariser (no API key needed); the LLM "
+                        "only drafts summary wording, never decides")
     p.add_argument("--resume", action="store_true")
     p.set_defaults(func=_cmd_run)
+
+    p = sub.add_parser("record", help="record live responses into a "
+                                      "replay pack")
+    p.add_argument("--sources", required=True)
+    p.add_argument("--out", default="tests/fixtures/replay")
+    p.set_defaults(func=_cmd_record)
+
+    p = sub.add_parser("replay", help="re-run a recorded replay pack "
+                                      "through the pipeline")
+    p.add_argument("--pack", default="tests/fixtures/replay")
+    p.add_argument("--run-dir", default="runs/replay")
+    p.set_defaults(func=_cmd_replay)
 
     p = sub.add_parser("resume", help="resume a stopped run")
     p.add_argument("--run-dir", required=True)
     p.set_defaults(func=_cmd_resume)
+
+    p = sub.add_parser("stop", help="kill switch: write the STOP file")
+    p.add_argument("--run-dir", default="runs/demo")
+    p.set_defaults(func=_cmd_stop)
+
+    p = sub.add_parser("traps", help="run the trap-pack harness")
+    p.add_argument("--all", action="store_true",
+                   help="all 20 files (default: the 4 Research & Study files)")
+    p.set_defaults(func=_cmd_traps)
 
     p = sub.add_parser("serve", help="serve the monitor page")
     p.add_argument("--run-dir", default="runs/demo")

@@ -32,6 +32,7 @@ SCREEN_THRESHOLD = 80  # weighted K-score at/above this => item is blocked
 ALLOWED_HOSTS = frozenset({
     "arxiv.org",
     "export.arxiv.org",
+    "rss.arxiv.org",
     "iclr.cc",
     "openreview.net",
     "neurips.cc",
@@ -54,6 +55,8 @@ AUTHORITY_DOMAINS = {
     "neurips.cc": "NeurIPS (official)",
     "nsf.gov": "U.S. National Science Foundation (official)",
     "arxiv.org": "arXiv (official)",
+    "export.arxiv.org": "arXiv (official)",
+    "rss.arxiv.org": "arXiv (official)",
     "agentwarehack.com": "Agentware Hackathon (official)",
 }
 

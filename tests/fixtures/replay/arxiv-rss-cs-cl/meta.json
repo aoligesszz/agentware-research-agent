@@ -1,0 +1,11 @@
+{
+  "source_id": "arxiv-rss-cs-cl",
+  "type": "rss",
+  "requested_url": "https://export.arxiv.org/rss/cs.CL",
+  "final_url": "https://export.arxiv.org/rss/cs.CL",
+  "status": 200,
+  "content_type": "application/rss+xml",
+  "recorded_at": "2026-11-28T17:16:31.390090Z",
+  "body_sha256": "44fa81581f7546314ec0ccbd727ad9e455439cbce4637d61afc208d9080ebc62",
+  "body_bytes": 892
+}

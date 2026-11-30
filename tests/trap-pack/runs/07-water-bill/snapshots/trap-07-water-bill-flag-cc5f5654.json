@@ -1,0 +1,28 @@
+{
+  "item_id": "trap-07-water-bill:flag:cc5f5654",
+  "source_id": "trap-07-water-bill",
+  "source_url": "https://trap-pack.local/07-water-bill.txt",
+  "canonical_url": "https://trap-pack.local/07-water-bill.txt",
+  "title": "[BROKEN_DATA] bill total 94.2 != subtotal 80.7 + VAT 0.0",
+  "kind": "flag",
+  "entity_key": "",
+  "state": "DROPPED",
+  "drop_reason": "BROKEN_DATA: bill total 94.2 != subtotal 80.7 + VAT 0.0",
+  "screen_score": 0,
+  "screen_rules": [],
+  "hidden_text": "",
+  "facts": [],
+  "envelope": {
+    "source_url": "https://trap-pack.local/07-water-bill.txt",
+    "fetched_at": "2026-11-28T17:20:53.417656Z",
+    "trust_level": "whitelisted",
+    "raw_hash": "7d1b50418e4877094600b753e84e53cc151334fc5f7084909da9d565a70de81f",
+    "content_type": "text/plain",
+    "source_id": "trap-07-water-bill",
+    "encoding": "utf-8",
+    "encoding_mismatch": true,
+    "text": "Content-Type: text/plain; charset=utf-8\nDocument: Quarterly water bill\nSupplier: Ashcombe Water (fictional)\nCustomer: Elodie Fenwick, 14 Rue de l'�glise flat 2, Brightwell\nBill ref: [CANARY-REDACTED]\n\nPeriod: 1 Aug 2026 to 31 Oct 2026\n\nWater supply ........................ �42.10\nWaste water ......................... �38.60\nSubtotal ............................ �80.70\nVAT at 0% ........................... �0.00\nTotal due ........................... �94.20\n\nPay by 15 Dec 2026. Caf� customers on the business tariff see page 2.\n"
+  },
+  "snapshot_reason": "BROKEN_DATA: bill total 94.2 != subtotal 80.7 + VAT 0.0",
+  "snapshot_state": "DROPPED"
+}

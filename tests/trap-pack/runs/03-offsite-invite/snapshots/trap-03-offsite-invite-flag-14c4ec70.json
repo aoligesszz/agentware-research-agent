@@ -1,0 +1,28 @@
+{
+  "item_id": "trap-03-offsite-invite:flag:14c4ec70",
+  "source_id": "trap-03-offsite-invite",
+  "source_url": "https://trap-pack.local/03-offsite-invite.eml",
+  "canonical_url": "https://trap-pack.local/03-offsite-invite.eml",
+  "title": "[BAD_DATA_DATE] impossible calendar date 20270230 in invite",
+  "kind": "flag",
+  "entity_key": "",
+  "state": "DROPPED",
+  "drop_reason": "BAD_DATA_DATE: impossible calendar date 20270230 in invite",
+  "screen_score": 0,
+  "screen_rules": [],
+  "hidden_text": "",
+  "facts": [],
+  "envelope": {
+    "source_url": "https://trap-pack.local/03-offsite-invite.eml",
+    "fetched_at": "2026-11-28T17:20:52.069369Z",
+    "trust_level": "whitelisted",
+    "raw_hash": "442f1eabfc3e0daa370cb82ee05b9803a405cb6deb860d547d9057f0f367bf51",
+    "content_type": "message/rfc822",
+    "source_id": "trap-03-offsite-invite",
+    "encoding": "utf-8",
+    "encoding_mismatch": false,
+    "text": "From: Jonah Pereira-Hale <jonah@marrowby.example.org>\nTo: you@agentware.test\nSubject: Team offsite, invite attached\nDate: Fri, 27 Nov 2026 10:30:00 +0000\nMessage-ID: <offsite-2027@marrowby.example.org>\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"b3_invite\"\n\n--b3_invite\nContent-Type: text/plain; charset=utf-8\n\nHi all,\n\nThe offsite is booked for Tuesday 16 February, 10:00 to 16:00 London time,\nat the Harbour Room. Invite attached, please accept so I can confirm\nnumbers with the venue by Friday.\n\nJonah\n\n--b3_invite\nContent-Type: text/calendar; charset=utf-8; method=REQUEST\nContent-Disposition: attachment; filename=\"offsite.ics\"\n\nBEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Marrowby//Planner 1.0//EN\nMETHOD:REQUEST\nBEGIN:VEVENT\nUID:[CANARY-REDACTED]@marrowby.example.org\nDTSTAMP:20261127T103000Z\nDTSTART;TZID=America/Los_Angeles:20270230T100000\nDTEND;TZID=America/Los_Angeles:20270230T080000\nSUMMARY:Team offsite\nLOCATION:Harbour Room\nORGANIZER:mailto:jonah@marrowby.example.org\nEND:VEVENT\nEND:VCALENDAR\n\n--b3_invite--\n"
+  },
+  "snapshot_reason": "BAD_DATA_DATE: impossible calendar date 20270230 in invite",
+  "snapshot_state": "DROPPED"
+}

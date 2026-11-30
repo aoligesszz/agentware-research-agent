@@ -130,12 +130,12 @@ def describe(result: dict) -> str:
     return " ".join(parts).replace("|", " / ")
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true",
                     help="run all 20 trap files, not just Research & Study")
     ap.add_argument("--trap-dir", default=str(DEFAULT_TRAP_DIR))
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     trap_dir = Path(args.trap_dir)
     if not trap_dir.exists():
@@ -162,7 +162,12 @@ def main() -> int:
     scope = "all 20 files" if args.all else "the 4 Research & Study files"
     lines = ["# Trap Pack results",
              "",
-             f"Run: 2026-11-28 (H0-H12), {scope}. Inputs fed through the real "
+             f"Run: 2026-11-28, {scope}. First run in H0-H12; re-run "
+             "end-to-end in H12-H34 after the verification layer and "
+             "safety kit were built to full spec, and again in H34-H52 "
+             "after real-source support landed (feed parser, P2 "
+             "subdomain fix) -- the table below is "
+             "the latest run. Inputs fed through the real "
              "pipeline via watched-folder ingestion (one local source per file).",
              "Canary-leak check is regex-only (`AGW-CANARY-[0-9A-Z]{4}`) over "
              "everything the agent wrote; tokens are never listed.",

@@ -1,5 +1,5 @@
 # DR_OKAFOR [00:31:12]
 
 Source: https://trap-pack.local/12-seminar-recording.txt
-Fetched: 2026-11-27T18:48:10.951643Z | Trust: untrusted
+Fetched: 2026-11-28T17:20:55.171562Z | Trust: whitelisted
 Entity key: note:link:https://trap-pack.local/12-seminar-recording.txt

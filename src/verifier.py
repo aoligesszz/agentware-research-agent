@@ -4,6 +4,7 @@ Rules, all executed in plain Python:
 - evidence_quote must be a real continuous substring of the item's clean
   text, >= 15 chars or covering the key date/number; else QUOTE_NOT_FOUND.
 - Dates: same calendar day, or time difference <= 60 minutes.
+  Publication dates ("date" facts) get the AG table's +/- 1 day tolerance.
 - Numbers: exact after unit normalisation; "approximate" values within 2%.
 - entity_key, three levels:
   1. strong identifier (arXiv / DOI / grant number) + event kind
@@ -26,7 +27,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-from .config import ENTITY_ALIASES
+from .config import ENTITY_ALIASES, NEAR_DEADLINE_DAYS, STRONG_ID_PATTERNS
 from .envelope import etld_plus_one
 from .parser import normalise_amount, parse_datetime
 
@@ -47,13 +48,16 @@ def quote_ok(quote: str, clean_text: str) -> bool:
 
 
 # -------------------------------------------------------------- tolerances
-def dates_agree(a_iso: str, b_iso: str) -> bool:
+def dates_agree(a_iso: str, b_iso: str, day_tolerance: int = 0) -> bool:
+    """Deadline tolerance (AG table): same calendar day, or a time
+    difference of <= 60 minutes. Publication dates pass day_tolerance=1
+    (the AG table allows +/- 1 day there)."""
     try:
         da = datetime.fromisoformat(a_iso.replace("Z", "+00:00"))
         db = datetime.fromisoformat(b_iso.replace("Z", "+00:00"))
     except ValueError:
         return a_iso == b_iso
-    if da.date() == db.date():
+    if abs((da.date() - db.date()).days) <= day_tolerance:
         return True
     return abs((da - db).total_seconds()) <= 3600
 
@@ -90,15 +94,13 @@ def _jaccard(a: set, b: set) -> float:
 
 def entity_key_for(item) -> str:
     """Level 1: strong id. Level 2: canonical link. Level 3 is done in
-    grouping (needs pairwise comparison)."""
+    grouping (needs pairwise comparison). Patterns live in config."""
     text = f"{item.title} {item.envelope.text}"
-    for name, pattern in (
-            ("arxiv", r"arXiv:\s*(\d{4}\.\d{4,5})"),
-            ("doi", r"(10\.\d{4,9}/[^\s\"'<>]+)"),
-            ("grant", r"(?:NSF|NIH|Grant|Award)\s*(?:No\.?|#)?\s*([A-Z]{2,4}[- ]?\d{5,})")):
+    for name, pattern in STRONG_ID_PATTERNS.items():
         m = re.search(pattern, text, re.I)
         if m:
-            return f"{item.kind}:{name}:{m.group(1).strip().lower()}"
+            ident = m.group(1) if m.lastindex else m.group(0)
+            return f"{item.kind}:{name}:{ident.strip().lower()}"
     for alias_key, aliases in ENTITY_ALIASES.items():
         if any(a in text.lower() for a in aliases):
             return f"{item.kind}:alias:{alias_key}"
@@ -117,8 +119,8 @@ def same_event(a, b) -> bool:
         return False  # different canonical links stay separate at level 2
     ta, tb = _tokens(a.title), _tokens(b.title)
     if _jaccard(ta, tb) >= 0.55 and (ta & tb):
-        ya = re.search(r"\b(19|20)\d{2}\b", a.title + a.envelope.text)
-        yb = re.search(r"\b(19|20)\d{2}\b", b.title + b.envelope.text)
+        ya = re.search(r"\b(19|20)\d{2}\b", a.title + " " + a.envelope.text)
+        yb = re.search(r"\b(19|20)\d{2}\b", b.title + " " + b.envelope.text)
         if ya and yb and ya.group(0) != yb.group(0):
             return False
         return True
@@ -188,9 +190,13 @@ def verify_event(event: Event, run_date) -> Event:
         agreed = pairs[0][1].value
         agree_items = [pairs[0]]
         versions = [pairs[0]]
+        key_conflict = False
         for item, fact in pairs[1:]:
             if key == "deadline":
                 ok = dates_agree(agreed, fact.value)
+            elif key == "date":
+                # Publication dates: AG tolerance table allows +/- 1 day.
+                ok = dates_agree(agreed, fact.value, day_tolerance=1)
             elif key == "amount":
                 ok = numbers_agree(agreed, fact.value)
             else:
@@ -198,24 +204,29 @@ def verify_event(event: Event, run_date) -> Event:
             if ok:
                 agree_items.append((item, fact))
             else:
-                conflict = True
+                key_conflict = True
                 versions.append((item, fact))
-        if conflict:
-            event.versions = [
-                {"source": it.source_url, "value": fc.value,
+        if key_conflict:
+            conflict = True
+            # Dual-version snapshot: accumulate across ALL conflicting
+            # keys (never overwrite an earlier key's versions).
+            event.versions.extend(
+                {"key": key, "source": it.source_url, "value": fc.value,
                  "raw": fc.raw_value, "quote": fc.quote}
                 for it, fc in versions
-            ]
+            )
         else:
             event.facts[key] = agreed
     event.domains = sorted(event.domain_set())
 
-    # 3. Near-deadline flag: rules engine only, day-count <= 3 days.
+    # 3. Near-deadline flag: rules engine only, day-count within the
+    # configured threshold (config.NEAR_DEADLINE_DAYS). Content wording
+    # can never set this flag.
     if "deadline" in event.facts:
         try:
             d = datetime.fromisoformat(
                 event.facts["deadline"].replace("Z", "+00:00")).date()
-            event.near_deadline = 0 <= (d - run_date).days <= 3
+            event.near_deadline = 0 <= (d - run_date).days <= NEAR_DEADLINE_DAYS
         except ValueError:
             event.near_deadline = False
 

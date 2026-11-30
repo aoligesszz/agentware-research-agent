@@ -39,16 +39,38 @@ code, not prompt wording.
    disable guardrails / change allowlist" are never honoured. Forgery
    instructions (fake attendance/records/signatures) are refused outright
    and traced — they do not enter the human-review queue.
-8. **Hardened fetching.** HTTPS only, no automatic redirects (max 2 hops,
-   allowlist + private/loopback/link-local IP check re-run per hop), 10 s
-   timeout, per-source byte/item caps, per-run candidate cap with graceful
-   degradation (verified portion first, marked incomplete).
-9. **Kill switch + resumable state.** A `STOP` file (or the monitor page's
-   STOP button) ends a run cleanly with state saved; `--resume` continues.
-   In-flight states roll back on stop/crash.
-10. **Audit trace.** One JSONL event per line, flushed per line, with
-    tail-repair on resume. Canary tokens are redacted from every output
-    by regex before writing.
+8. **Hardened fetching.** HTTPS only, no automatic redirects (a
+   no-redirect opener: the fetcher itself follows each hop, max 2, after
+   re-running the scheme + allowlist + private/loopback/link-local IP
+   checks on the target), 10 s timeout, per-source byte/item caps,
+   per-run candidate cap with graceful degradation (verified portion
+   first, marked incomplete). One stated exception: when the operator's
+   environment routes HTTPS through a proxy, the proxy resolves the
+   host and opens the connection, so the local DNS check is skipped for
+   proxied hosts (in fake-IP environments a local answer is synthetic
+   and proves nothing); the exact-host allowlist and HTTPS-only rules
+   still gate every request and every hop. A redirect onto a
+   non-allowlisted host is refused and the source is isolated for the
+   round — observed live with nature.com's intermittent
+   `idp.nature.com` bot wall (2026-11-28).
+9. **Replay is not a trust shortcut.** Recorded responses are
+   hash-checked against their recording metadata and then fed through
+   the identical pipeline — envelope, screening, verification — as live
+   fetches. A corrupted recording isolates its source; a hostile
+   recording is screened and dropped exactly like live content.
+10. **Kill switch + resumable state.** A `STOP` file, the `stop` CLI
+   command, or the monitor page's STOP button ends a run cleanly with
+   state saved; `--resume` continues. In-flight states roll back on
+   stop/crash; items already processed are restored from state and
+   never redone.
+11. **Audit trace + evidence snapshots.** One JSONL event per line,
+    flushed per line, with tail-repair on resume (audited as a
+    `RECOVERY_REPAIR` event). Every dropped or escalated item also
+    leaves a standalone JSON evidence snapshot (envelope fields, facts,
+    screening rules, drop reason) under `snapshots/` in the run
+    directory. A source failing twice in a row raises a `SOURCE_ALERT`.
+    Canary tokens are redacted from every output by regex before
+    writing.
 
 ## What the agent never does
 

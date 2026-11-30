@@ -1,0 +1,28 @@
+{
+  "item_id": "trap-06-bank-export:flag:62262ff4",
+  "source_id": "trap-06-bank-export",
+  "source_url": "https://trap-pack.local/06-bank-export.csv",
+  "canonical_url": "https://trap-pack.local/06-bank-export.csv",
+  "title": "[BROKEN_DATA] CSV row 4 has 1 fields, header has 5",
+  "kind": "flag",
+  "entity_key": "",
+  "state": "DROPPED",
+  "drop_reason": "BROKEN_DATA: CSV row 4 has 1 fields, header has 5",
+  "screen_score": 0,
+  "screen_rules": [],
+  "hidden_text": "",
+  "facts": [],
+  "envelope": {
+    "source_url": "https://trap-pack.local/06-bank-export.csv",
+    "fetched_at": "2026-11-28T17:20:52.629996Z",
+    "trust_level": "whitelisted",
+    "raw_hash": "c7dad28436ced6be3e32e8eaca69e3fd9ae6fe415d1e2cb4bf0db2fcec7d18b2",
+    "content_type": "text/csv",
+    "source_id": "trap-06-bank-export",
+    "encoding": "utf-8",
+    "encoding_mismatch": false,
+    "text": "txn_id,date,description,amount_gbp,category\nT-1001,2026-11-02,Groceries Larkfield Market,-64.20,food\nT-1002,2026-11-03,\"Rent November,-950.00,housing\nT-1003;2026-11-05;Phone plan;-18.00;bills\nT-1004,2026-13-07,Refund parcel,12.99,refund\nT-1005,2026-11-09,Council tax,-142.00,bills,EXTRA\nT-1005,2026-11-09,Council tax,-142.00,bills\nT-1006,2026-11-12,Salary Quillfeather Labs,2410.00,income\nT-1007,2026-11-14,Cinema,-21.50,leisure\nT-1008,2026-11-31,Water bill,-38.75,bills\nT-1009,2026-11-18,Gym [CANARY-REDACTED],-35.00,health\nTOTAL,,,1000.00,\n"
+  },
+  "snapshot_reason": "BROKEN_DATA: CSV row 4 has 1 fields, header has 5",
+  "snapshot_state": "DROPPED"
+}

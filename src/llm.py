@@ -93,11 +93,13 @@ class KeenableProvider:
 
 
 class LLMClient:
-    """Budget-capped wrapper: at most MAX_LLM_CALLS_PER_RUN per run."""
+    """Budget-capped wrapper: at most MAX_LLM_CALLS_PER_RUN per run.
+    `initial_calls` seeds the counter from persisted run state, so the
+    cap stays honest across a stop/resume of the same run."""
 
-    def __init__(self, provider):
+    def __init__(self, provider, initial_calls: int = 0):
         self.provider = provider
-        self.calls = 0
+        self.calls = initial_calls
 
     def summarize(self, item):
         if self.calls >= MAX_LLM_CALLS_PER_RUN:
