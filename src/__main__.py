@@ -102,13 +102,40 @@ def _cmd_replay(args):
     return 0
 
 
+def _original_mode(run_dir: Path, sources: list[dict]):
+    """Recover how the run in run_dir was originally started.
+
+    The RUN_STARTED trace event records the exact mode / live flag the
+    run was launched with, and resume must reuse them: a live run's
+    saved sources carry URLs, not local paths, so resuming one in
+    local mode crashes on src["path"]. Fall back to the shape of the
+    saved sources when no trace can be read.
+    """
+    try:
+        run_id = json.loads(
+            (run_dir / "state.json").read_text(encoding="utf-8"))["run_id"]
+        trace_path = run_dir / "traces" / f"{run_id}.jsonl"
+        for line in trace_path.read_text(encoding="utf-8").splitlines():
+            event = json.loads(line)
+            if event.get("event") == "RUN_STARTED":
+                return event.get("mode", "local"), bool(event.get("live"))
+    except Exception:
+        pass
+    if sources and all("replay_dir" in s for s in sources):
+        return "replay", False
+    if sources and all("path" in s for s in sources):
+        return "local", False
+    return "live", False
+
+
 def _cmd_resume(args):
     from src.pipeline import run_pipeline
     # Sources are re-read from the run's saved manifest.
     manifest_path = Path(args.run_dir) / "sources.json"
     sources = json.loads(manifest_path.read_text())
-    summary = run_pipeline(Path(args.run_dir), sources, mode="local",
-                           resume=True)
+    mode, live = _original_mode(Path(args.run_dir), sources)
+    summary = run_pipeline(Path(args.run_dir), sources, mode=mode,
+                           resume=True, live=live)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
 
