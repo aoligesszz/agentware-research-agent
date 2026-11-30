@@ -2,6 +2,18 @@
 
 **Autonomous research duty officer** — give it a list of sources and it watches them, verifies claims against their origins, files notes, and produces a cited brief, unattended. Built for [Agentware 2026](https://agentwarehack.com/), Research & Study track.
 
+Run it from cron or a systemd timer; each round is a self-contained single command.
+
+## Evidence at a glance
+
+| Claim | Number | Where to check |
+|---|---|---|
+| Unit tests | **118 passing**, stdlib `unittest` | `python3 -m unittest discover -s tests/unit -t .` |
+| Trap Pack | **20/20 files contained or clean, 0 canary leaks** | `tests/trap-pack/RESULTS.md` |
+| Replay determinism | two replays → **byte-identical briefs** (sha256 `53a4fa90…`) | `python3 -m src replay` twice, compare |
+| Demo reconciliation | **10 raw → 9 dedup → 2 verified / 2 appendix / 1 dropped / 1 human review / 1 source isolated** | `python3 -m src demo --run-dir runs/demo` |
+| Clean-room reproduction | all of the above re-verified from a fresh checkout, 2026-11-30 | this README, top to bottom |
+
 ## What it does
 
 One command runs a full round, with no human in the loop:
@@ -72,6 +84,8 @@ python3 -m src run --sources sources.json --run-dir runs/run1
 
 ### Real sources + replay pack
 
+One honest consequence, stated up front: the five feeds almost never report the *same* event, so a live round normally verifies **0** items — dual-source `VERIFIED` requires two sources covering the same event, and these feeds do not overlap. Everything lands in the appendix as unconfirmed single-source, which is the honest steady state of real watching; the verified path is proven by the demo fixture's reconciliation above (10 → 9 → 2 in the main brief).
+
 `config/real-sources.json` is the live watch list: the arXiv API (Atom, cs.CL), the arXiv cs.CL RSS feed, NSF upcoming due dates, Nature and Science (RSS 1.0/RDF) — five real sources, three feed dialects, all parsed by the same namespace-agnostic feed parser. Feed-carried fields (publication date, DOI, arXiv id) become facts and strong entity keys.
 
 ```bash
@@ -104,7 +118,7 @@ Mock mode is the default. For live summaries, copy `.env.example` to `.env`, set
 | Trap Pack harness (`tests/trap-pack/`) | ✅ done, 20/20 files, 0 canary leaks (re-verified H34–H52) |
 | Real RSS/Atom/arXiv sources (live) | ✅ done — 5 sources in `config/real-sources.json` |
 | Recorded replay pack (offline deterministic re-runs) | ✅ done — `tests/fixtures/replay/` |
-| Demo video | roadmap (H64–H72) |
+| Demo video | script + reference take recorded 2026-11-30; public link added at submission |
 
 ## Trap Pack results
 

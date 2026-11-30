@@ -22,6 +22,8 @@ unattended, with a kill switch and a full audit trace.
   `urllib`; the monitor is `http.server`; state is JSON on disk.
 - **Repo:** https://github.com/aoligesszz/agentware-research-agent (MIT)
 
+The LLM is deliberately confined to drafting wording; every decision that can hurt you is deterministic code. That is the design, not a missing feature.
+
 ## How to run it
 
 ```bash
